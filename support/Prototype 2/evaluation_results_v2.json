@@ -1,0 +1,285 @@
+{
+  "evaluation_date": "2026-01-29 00:24:06",
+  "total_documents": 4,
+  "documents": [
+    {
+      "filename": "Attention.pdf",
+      "pages": 15,
+      "processing_time": 35.6,
+      "blocks": {
+        "total": 286,
+        "title": 25,
+        "text": 261,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 14,
+        "max_depth": 4,
+        "sections": [
+          "Document Root"
+        ]
+      },
+      "chunks": {
+        "initial": 88,
+        "final": 89,
+        "avg_size": 433.8,
+        "min_size": 86,
+        "max_size": 1169,
+        "titles": [
+          "Introduction: Provided proper attribution is prov...",
+          "Introduction: Gomez\u2217\u2020 University of Toronto aidan...",
+          "Introduction: We propose a new simple network arc...",
+          "Introduction: On the WMT 2014 English-to-French t...",
+          "Introduction: Jakob proposed replacing RNNs with ...",
+          "Introduction: Niki designed, implemented, tuned a...",
+          "Introduction: \u2020Work performed while at Google Bra...",
+          "Introduction: arXiv:1706.03762v7  [cs.CL]  2 Aug ...",
+          "Introduction: Recurrent models typically factor c...",
+          "Introduction: Recent work has achieved significan..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.8131,
+        "inter_separation": 0.5299,
+        "size_cv": 0.4102,
+        "coverage": 0.9909,
+        "overall": 0.7532
+      },
+      "rlm": {
+        "iterations": 1,
+        "initial_loss": 0.3705,
+        "final_loss": 0.3694,
+        "loss_reduction": 0.001,
+        "actions": [
+          "SPLIT_CHUNK"
+        ]
+      },
+      "coherence": {
+        "global": 0.1816,
+        "mean_local": 0.2971,
+        "variance": 0.0
+      }
+    },
+    {
+      "filename": "BERT.pdf",
+      "pages": 16,
+      "processing_time": 30.93,
+      "blocks": {
+        "total": 314,
+        "title": 43,
+        "text": 271,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 26,
+        "max_depth": 3,
+        "sections": [
+          "Document Root",
+          "[CLS] Tok 1  [SEP] ... Tok N Tok 1 ... TokM",
+          "Masked Sentence A Masked Sentence B",
+          "Unlabeled Sentence A and B Pair",
+          "EA EB EB EB EB EB EA EA EA EA EA Segment Embeddings",
+          "E0 E6 E7 E8 E9 E10 E1 E2 E3 E4 E5 Position Embeddings",
+          "System Dev Test EM F1 EM F1",
+          "Ours BERTLARGE (Single) 78.7 81.9 80.0 83.1",
+          "BERTBASE 81.6 - BERTLARGE 86.6 86.3",
+          "Human (expert)\u2020 - 85.0 Human (5 annotations)\u2020 - 88.0"
+        ]
+      },
+      "chunks": {
+        "initial": 154,
+        "final": 155,
+        "avg_size": 400.5,
+        "min_size": 14,
+        "max_size": 1164,
+        "titles": [
+          "Introduction: BERT: Pre-training of Deep Bidirect...",
+          "Introduction: Unlike recent language repre- senta...",
+          "Introduction: As a re- sult, the pre-trained BERT...",
+          "Introduction: It obtains new state-of-the-art re-...",
+          "Introduction: 1 Introduction Language model pre-t...",
+          "Introduction: These include sentence-level tasks ...",
+          "Introduction: There are two existing strategies f...",
+          "Introduction: The \ufb01ne-tuning approach, such as th...",
+          "Introduction: We argue that current techniques re...",
+          "Introduction: Such re- strictions are sub-optimal..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.873,
+        "inter_separation": 0.5413,
+        "size_cv": 0.4316,
+        "coverage": 0.9696,
+        "overall": 0.7685
+      },
+      "rlm": {
+        "iterations": 1,
+        "initial_loss": 0.3528,
+        "final_loss": 0.351,
+        "loss_reduction": 0.0018,
+        "actions": [
+          "SPLIT_CHUNK"
+        ]
+      },
+      "coherence": {
+        "global": 0.1913,
+        "mean_local": 0.2694,
+        "variance": 0.0
+      }
+    },
+    {
+      "filename": "RAG.pdf",
+      "pages": 19,
+      "processing_time": 34.09,
+      "blocks": {
+        "total": 263,
+        "title": 31,
+        "text": 232,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 10,
+        "max_depth": 2,
+        "sections": [
+          "Document Root",
+          "End-to-End Backprop through q and\u00a0p\u03b8",
+          "Barack Obama was born in Hawaii.(x)",
+          "p\u03b7(z|x) \u221dexp \u0000 d(z)\u22a4q(x) \u0001 d(z) = BERTd(z), q(x) = BERTq(x)",
+          "BART 15.1 19.7 38.2 41.6 64.0 81.1",
+          "Doc 1 Doc 2 Doc 3 Doc 4 Doc 5",
+          "10 20 30 40 50 K Retrieved Docs",
+          "RAG-Tok R-L RAG-Tok B-1 RAG-Seq R-L RAG-Seq B-1",
+          "D Further Details on Open-Domain QA",
+          "I Number of instances per dataset"
+        ]
+      },
+      "chunks": {
+        "initial": 162,
+        "final": 162,
+        "avg_size": 418.1,
+        "min_size": 22,
+        "max_size": 914,
+        "titles": [
+          "Introduction: Retrieval-Augmented Generation for Knowl...",
+          "Introduction: Pre- trained models with a differentiabl...",
+          "Introduction: We \ufb01ne-tune and evaluate our models on a...",
+          "Introduction: While this development is exciting, such...",
+          "Introduction: REALM [20] and ORQA [31], two recently i...",
+          "Barack Obama was born in Hawaii.(x): Fact Veri\ufb01cation: Fact Query suppor...",
+          "Barack Obama was born in Hawaii.(x): We combine a pre-trained retriever ...",
+          "Barack Obama was born in Hawaii.(x): Here, we bring hybrid parametric an...",
+          "Barack Obama was born in Hawaii.(x): We build RAG models where the param...",
+          "Barack Obama was born in Hawaii.(x): The retriever (Dense Passage Retrie..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.9017,
+        "inter_separation": 0.545,
+        "size_cv": 0.3266,
+        "coverage": 0.9867,
+        "overall": 0.7995
+      },
+      "rlm": {
+        "iterations": 5,
+        "initial_loss": 0.3274,
+        "final_loss": 0.3274,
+        "loss_reduction": 0.0,
+        "actions": [
+          "REEMBED_CHUNK",
+          "REEMBED_CHUNK",
+          "REEMBED_CHUNK",
+          "REEMBED_CHUNK",
+          "REEMBED_CHUNK"
+        ]
+      },
+      "coherence": {
+        "global": 0.1691,
+        "mean_local": 0.2857,
+        "variance": 0.0
+      }
+    },
+    {
+      "filename": "RLM_Paper.pdf",
+      "pages": 33,
+      "processing_time": 52.75,
+      "blocks": {
+        "total": 364,
+        "title": 49,
+        "text": 315,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 59,
+        "max_depth": 3,
+        "sections": [
+          "Document Root",
+          "Model CodeQA BrowseComp+ (1K) OOLONG OOLONG-Pairs",
+          "Task Length N (tokens) 23K-4.2M 6M-11M 131K 32K",
+          "A NEGATIVE RESULTS: THINGS WE TRIED THAT DID NOT WORK.",
+          "This vegetable stew uses fish, but adding meat is possible. It also uses a salty and intense condime",
+          "Answer the following: In the above data, list all pairs of user IDs (no duplicate pairs, list lower",
+          "The following lines contain thousands of general-knowledge questions, one per line. Each line has a",
+          "You are a helpful assistant that can answer questions about code repositories. You must answer the g",
+          "0: In this repository, during the training process, tasks are divided into multiple processes based",
+          "1: Prepare the dataset, typically supporting formats such as JPG, JPEG, PNG, and write corresponding"
+        ]
+      },
+      "chunks": {
+        "initial": 215,
+        "final": 216,
+        "avg_size": 408.2,
+        "min_size": 17,
+        "max_size": 2361,
+        "titles": [
+          "Introduction: RECURSIVE LANGUAGE MODELS Alex L. Z...",
+          "Introduction: We propose Recursive Lan- guage Mod...",
+          "Introduction: We find that RLMs successfully hand...",
+          "Introduction: 1 INTRODUCTION Input Context Length...",
+          "Introduction: GPT-5 performance degrades signific...",
+          "Introduction: Despite rapid progress in reasoning...",
+          "Introduction: Though we expect context lengths to...",
+          "Introduction: We draw broad inspi- ration from ou...",
+          "Introduction: One general and increasingly popula...",
+          "Introduction: It loads the input prompt as a vari..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.9089,
+        "inter_separation": 0.5291,
+        "size_cv": 0.516,
+        "coverage": 0.9329,
+        "overall": 0.7562
+      },
+      "rlm": {
+        "iterations": 1,
+        "initial_loss": 0.3703,
+        "final_loss": 0.3603,
+        "loss_reduction": 0.01,
+        "actions": [
+          "SPLIT_CHUNK"
+        ]
+      },
+      "coherence": {
+        "global": 0.1403,
+        "mean_local": 0.3168,
+        "variance": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "avg_pages": 20.75,
+    "avg_blocks": 306.75,
+    "avg_chunks": 155.5,
+    "avg_quality": 0.76935,
+    "avg_coherence": 0.170575,
+    "total_processing_time": 153.37
+  }
+}

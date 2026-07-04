@@ -1,0 +1,25 @@
+# Graph-RLM: Recursive Knowledge Distillation System
+# Requirements for Phase 1 (Core) and Phase 2 (Novelty Engine)
+
+# --- Core Dependencies ---
+pypdf>=5.0.0               # PDF text extraction
+networkx>=3.2              # In-memory graph database
+chromadb>=0.4.0            # Vector store (local, persistent)
+sentence-transformers>=2.2.0 # Embeddings (local, HuggingFace)
+langchain>=0.1.0           # LLM orchestration
+langchain-community>=0.0.20
+
+# --- LLM Providers (Choose one or both) ---
+ollama>=0.1.0              # Local LLM client (Llama3)
+google-generativeai>=0.3.0 # Gemini Flash (Free Tier API)
+
+# --- Utilities ---
+python-dotenv>=1.0.0       # Environment variable management
+pydantic>=2.5.0            # Data validation & settings
+rich>=13.0.0               # CLI output formatting
+
+# --- Phase 2 (Async) ---
+# asyncio is built-in
+
+# --- Dev/Testing ---
+pytest>=7.4.0

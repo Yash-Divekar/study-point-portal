@@ -1,0 +1,226 @@
+# ==============================================================================
+# LMS Document Intelligence System - Configuration
+# Research-Oriented Configuration with Mathematical Justifications
+# ==============================================================================
+# References:
+# - TextTiling (Hearst, 1997): Similarity threshold for topic segmentation
+# - Semantic Chunking (Gao et al., 2023): Adaptive chunk sizing
+# - Dense Passage Retrieval (Karpukhin et al., 2020): Embedding dimensions
+# - Recursive Language Models (Yang et al., 2024): Refinement strategies
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# System Settings
+# ------------------------------------------------------------------------------
+system:
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  random_seed: 42    # Reproducibility for research
+  cpu_threads: 4     # Limit for low-tier machines (8-16GB RAM)
+
+# ------------------------------------------------------------------------------
+# Storage Paths
+# ------------------------------------------------------------------------------
+storage:
+  database_path: "output/documents.db"
+  vector_index_path: "output/vectors.index"
+  cache_dir: "output/cache"
+  metrics_log_path: "output/metrics.json"
+
+# ------------------------------------------------------------------------------
+# PDF Ingestion
+# ------------------------------------------------------------------------------
+pdf:
+  dpi: 150           # Balance: quality vs memory (150 DPI optimal for OCR)
+  max_pages: null    # null = process all pages
+  detect_scanned: true
+  scanned_text_threshold: 50  # Characters below this = likely scanned
+
+# ------------------------------------------------------------------------------
+# Layout Detection
+# Reference: PubLayNet (Zhong et al., 2019)
+# ------------------------------------------------------------------------------
+layout:
+  confidence_threshold: 0.5  # Detection confidence cutoff
+  device: "cpu"
+  # Block type mapping from PubLayNet
+  block_types:
+    - "text"
+    - "title"
+    - "list"
+    - "table"
+    - "figure"
+
+# ------------------------------------------------------------------------------
+# OCR Settings
+# Reference: PaddleOCR benchmarks (Du et al., 2021)
+# ------------------------------------------------------------------------------
+ocr:
+  language: "en"
+  use_gpu: false
+  det_db_thresh: 0.3  # Text detection threshold
+  rec_batch_num: 6    # Batch size for recognition
+  min_confidence: 0.7 # Filter low-confidence extractions
+
+# ------------------------------------------------------------------------------
+# Semantic Chunking - State of the Art Parameters
+# ------------------------------------------------------------------------------
+# Mathematical Foundation:
+# 
+# Coherence Score (Intra-chunk):
+#   C(chunk) = mean(cos_sim(s_i, s_j)) for all sentence pairs (i,j) in chunk
+#   Target: C > 0.6 (high intra-chunk coherence)
+#
+# Separation Score (Inter-chunk):
+#   S(c_i, c_j) = cos_sim(embed(c_i), embed(c_j))
+#   Target: S < 0.4 (low inter-chunk similarity)
+#
+# Boundary Detection:
+#   Uses second derivative of similarity curve (inflection points)
+#   Reference: TextTiling (Hearst, 1997), C99 (Choi, 2000)
+# ------------------------------------------------------------------------------
+chunking:
+  # Embedding model
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"  # 384 dim, CPU-friendly
+  embedding_dimension: 384
+  batch_size: 32
+  
+  # Chunk size constraints (characters)
+  # Reference: RAG benchmarks suggest 256-512 tokens optimal
+  min_chunk_size: 100   # ~25 tokens - allow smaller focused chunks
+  max_chunk_size: 600   # ~150 tokens - enforce smaller chunks
+  target_chunk_size: 350
+  
+  # Semantic similarity thresholds (more aggressive splitting)
+  # Based on MiniLM cosine similarity distributions
+  similarity_threshold: 0.55      # Split when similarity drops below this
+  coherence_min_threshold: 0.50   # Minimum acceptable intra-chunk coherence
+  separation_max_threshold: 0.50  # Maximum acceptable inter-chunk similarity
+  
+  # Sliding window for boundary detection
+  window_size: 3  # Sentences to consider for local coherence
+  
+  # Cross-chunk contrastive learning
+  contrastive_margin: 0.2   # Margin for triplet loss
+  negative_samples: 3       # Number of negative chunks for contrast
+  
+  # Confidence weighting
+  use_confidence_weighting: true  # Weight embeddings by OCR confidence
+
+# ------------------------------------------------------------------------------
+# Hierarchy Construction
+# Reference: Document Structure Analysis (Binmakhashen & Mahmoud, 2019)
+# ------------------------------------------------------------------------------
+hierarchy:
+  max_depth: 5
+  # Heading level detection thresholds
+  font_size_ratio_threshold: 1.2   # 20% larger than median = likely heading
+  title_max_length: 100            # Characters
+  # Pattern-based detection enabled by default
+  use_numbering_patterns: true     # "1.", "1.1", "A.", etc.
+
+# ------------------------------------------------------------------------------
+# RLM Controller - Recursive Refinement
+# ------------------------------------------------------------------------------
+# Mathematical Framework:
+#
+# Total Loss Function:
+#   L_total = w1*L_coh + w2*L_sep + w3*L_size + w4*L_hier + w5*L_overlap
+#
+# Where:
+#   L_coh   = 1 - mean(intra_chunk_coherence)      [Coherence Loss]
+#   L_sep   = mean(inter_chunk_similarity)          [Separation Loss]  
+#   L_size  = std(chunk_sizes) / target_size        [Size Regularity]
+#   L_hier  = orphan_ratio + hierarchy_violations   [Hierarchy Penalty]
+#   L_overlap = mean(adjacent_chunk_overlap)        [Overlap Penalty]
+#
+# Convergence Criterion:
+#   |L_t - L_{t-1}| < epsilon for consecutive iterations
+#
+# Reference: Meta-learning for document processing (Zhang et al., 2023)
+# ------------------------------------------------------------------------------
+rlm:
+  max_iterations: 5     # Refinement passes
+  loss_threshold: 0.25  # Stop when total loss below this
+  convergence_epsilon: 0.01  # Convergence detection
+  
+  # Loss component weights (sum = 1.0)
+  weights:
+    coherence: 0.30      # Most important: chunk internal coherence
+    separation: 0.25     # Second: chunks should be distinct
+    size_regularity: 0.15
+    hierarchy: 0.15
+    overlap: 0.15
+  
+  # Action thresholds (more aggressive for better quality)
+  action_thresholds:
+    split_semantic_variance: 0.25   # Split if variance > threshold
+    split_max_length: 700           # Force split above this (tighter)
+    merge_overlap: 0.50             # Merge if word overlap > threshold
+    merge_similarity: 0.85          # Merge if similarity > threshold (higher bar)
+    reembed_confidence: 0.60        # Reembed if confidence < threshold
+
+# ------------------------------------------------------------------------------
+# LLM Settings (Local Inference)
+# Reference: Small LLM benchmarks (Touvron et al., 2023)
+# ------------------------------------------------------------------------------
+llm:
+  # CPU-friendly models (in order of preference)
+  model_name: "microsoft/phi-2"  # 2.7B, good CPU performance
+  # Alternatives: "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
+  
+  max_new_tokens: 256
+  temperature: 0.7
+  device: "cpu"
+  
+  # Auxiliary view generation
+  generate_summaries: true
+  generate_keywords: true
+  generate_questions: true
+  max_text_length: 2000  # Truncate input for efficiency
+
+# ------------------------------------------------------------------------------
+# Evaluation Metrics
+# Reference: Document Understanding benchmarks (FUNSD, CORD, DocVQA)
+# ------------------------------------------------------------------------------
+evaluation:
+  # Chunk quality metrics
+  metrics:
+    - "intra_chunk_coherence"     # Mean pairwise similarity within chunk
+    - "inter_chunk_separation"   # Mean similarity between adjacent chunks
+    - "boundary_precision"       # Accuracy of topic boundary detection
+    - "size_variance"           # Coefficient of variation of chunk sizes
+    - "coverage_ratio"          # Text coverage from source to chunks
+  
+  # Ablation study configurations
+  ablation:
+    enabled: true
+    components:
+      - "layout_detection"
+      - "semantic_chunking"
+      - "confidence_weighting"
+      - "rlm_refinement"
+      - "cross_chunk_contrastive"
+  
+  # Benchmark datasets (if available)
+  benchmarks:
+    - name: "internal_test"
+      path: "test_document.pdf"
+
+# ------------------------------------------------------------------------------
+# Vector Store (FAISS)
+# Reference: Billion-scale similarity search (Johnson et al., 2019)
+# ------------------------------------------------------------------------------
+vector_store:
+  dimension: 384       # Must match embedding model
+  index_type: "Flat"   # Exact search for small collections
+  # Use "IVF" for larger collections (>10K chunks)
+  normalize: true      # L2 normalize for cosine similarity
+
+# ------------------------------------------------------------------------------
+# Research Experiment Tracking
+# ------------------------------------------------------------------------------
+experiment:
+  name: "lms_doc_intel_v1"
+  track_metrics: true
+  save_intermediate: false  # Save state after each RLM iteration
+  export_format: "json"     # json, csv

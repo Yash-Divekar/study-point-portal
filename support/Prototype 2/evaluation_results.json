@@ -1,0 +1,236 @@
+{
+  "evaluation_date": "2026-01-29 00:06:10",
+  "total_documents": 4,
+  "documents": [
+    {
+      "filename": "Attention.pdf",
+      "pages": 15,
+      "processing_time": 24.63,
+      "blocks": {
+        "total": 15,
+        "title": 0,
+        "text": 15,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 1,
+        "max_depth": 0,
+        "sections": [
+          "Document Root"
+        ]
+      },
+      "chunks": {
+        "initial": 6,
+        "final": 8,
+        "avg_size": 6555.5,
+        "min_size": 179,
+        "max_size": 23495,
+        "titles": [
+          "Introduction: Provided proper attribution is provided,...",
+          "Introduction: For the base models, we used a single mo...",
+          "Introduction: In Proceedings of the 51st Annual Meetin...",
+          "Introduction: Many of the attention heads attend to a ...",
+          "Introduction: Different colors represent different hea...",
+          "Introduction: <EOS>\n<pad>\nFigure 5: Many of the attent..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.0,
+        "inter_separation": 0.0,
+        "size_cv": 0.0,
+        "coverage": 0.0,
+        "overall": 0.0
+      },
+      "rlm": {
+        "iterations": 2,
+        "initial_loss": 0.586,
+        "final_loss": 0.5671,
+        "loss_reduction": 0.019,
+        "actions": []
+      },
+      "coherence": {
+        "global": 0.0,
+        "mean_local": 0.0,
+        "variance": 0.0
+      }
+    },
+    {
+      "filename": "BERT.pdf",
+      "pages": 16,
+      "processing_time": 41.08,
+      "blocks": {
+        "total": 16,
+        "title": 0,
+        "text": 16,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 1,
+        "max_depth": 0,
+        "sections": [
+          "Document Root"
+        ]
+      },
+      "chunks": {
+        "initial": 5,
+        "final": 7,
+        "avg_size": 12627.2,
+        "min_size": 310,
+        "max_size": 46705,
+        "titles": [
+          "Introduction: BERT: Pre-training of Deep Bidirectional...",
+          "Introduction: (2018), we do not use traditional left-t...",
+          "Introduction: Question:\nDoes BERT really need such\na l...",
+          "Introduction: C.2\nAblation for Different Masking\nProce...",
+          "Introduction: From the table it can be seen that \ufb01ne-t..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.0,
+        "inter_separation": 0.0,
+        "size_cv": 0.0,
+        "coverage": 0.0,
+        "overall": 0.0
+      },
+      "rlm": {
+        "iterations": 2,
+        "initial_loss": 0.6452,
+        "final_loss": 0.6172,
+        "loss_reduction": 0.028,
+        "actions": []
+      },
+      "coherence": {
+        "global": 0.0,
+        "mean_local": 0.0,
+        "variance": 0.0
+      }
+    },
+    {
+      "filename": "RAG.pdf",
+      "pages": 19,
+      "processing_time": 10.71,
+      "blocks": {
+        "total": 19,
+        "title": 0,
+        "text": 19,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 1,
+        "max_depth": 0,
+        "sections": [
+          "Document Root"
+        ]
+      },
+      "chunks": {
+        "initial": 9,
+        "final": 10,
+        "avg_size": 7608.4,
+        "min_size": 193,
+        "max_size": 44022,
+        "titles": [
+          "Introduction: Retrieval-Augmented Generation for\nKnowl...",
+          "Introduction: doi: 10.18653/v1/2020.acl-main.228....",
+          "Introduction: ArXiv, abs/1909.03745, 2019....",
+          "Introduction: We report results on both test sets to e...",
+          "Introduction: E\nFurther Details on FEVER\nFor FEVER cla...",
+          "Introduction: The best performing \"closed-book\" (param...",
+          "Introduction: H\nRetrieval Collapse\nIn preliminary expe...",
+          "Introduction: The collapse could be due to a less-expl...",
+          "Introduction: [46] also found spurious retrieval resul..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.0,
+        "inter_separation": 0.0,
+        "size_cv": 0.0,
+        "coverage": 0.0,
+        "overall": 0.0
+      },
+      "rlm": {
+        "iterations": 1,
+        "initial_loss": 0.5882,
+        "final_loss": 0.5851,
+        "loss_reduction": 0.0031,
+        "actions": []
+      },
+      "coherence": {
+        "global": 0.0,
+        "mean_local": 0.0,
+        "variance": 0.0
+      }
+    },
+    {
+      "filename": "RLM_Paper.pdf",
+      "pages": 33,
+      "processing_time": 14.55,
+      "blocks": {
+        "total": 33,
+        "title": 0,
+        "text": 33,
+        "list": 0,
+        "table": 0,
+        "figure": 0
+      },
+      "hierarchy": {
+        "nodes": 1,
+        "max_depth": 0,
+        "sections": [
+          "Document Root"
+        ]
+      },
+      "chunks": {
+        "initial": 16,
+        "final": 17,
+        "avg_size": 5887.6,
+        "min_size": 163,
+        "max_size": 34642,
+        "titles": [
+          "Introduction: RECURSIVE LANGUAGE MODELS\nAlex L....",
+          "Introduction: OpenAI, :, Aaron Jaech, Adam Kalai, Adam...",
+          "Introduction: Answer the\nfollowing: In the above data,...",
+          "Introduction: (2025); Wu et al....",
+          "Introduction: In your answer, list all pairs in the fo...",
+          "Introduction: In your\nanswer, list all pairs in the fo...",
+          "Introduction: In your\nanswer, list all pairs in the fo...",
+          "Introduction: In your answer, list all pairs in the fo...",
+          "Introduction: In your answer,\nlist all pairs in the fo...",
+          "Introduction: In your answer, list all pairs in the fo..."
+        ]
+      },
+      "quality": {
+        "intra_coherence": 0.0,
+        "inter_separation": 0.0,
+        "size_cv": 0.0,
+        "coverage": 0.0,
+        "overall": 0.0
+      },
+      "rlm": {
+        "iterations": 1,
+        "initial_loss": 0.7102,
+        "final_loss": 0.71,
+        "loss_reduction": 0.0002,
+        "actions": []
+      },
+      "coherence": {
+        "global": 0.0,
+        "mean_local": 0.0,
+        "variance": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "avg_pages": 20.75,
+    "avg_blocks": 20.75,
+    "avg_chunks": 10.5,
+    "avg_quality": 0,
+    "avg_coherence": 0,
+    "total_processing_time": 90.96999999999998
+  }
+}

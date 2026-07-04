@@ -1,0 +1,56 @@
+============================================================
+DOCUMENT STRUCTURE VERIFICATION
+============================================================
+
+BLOCK TYPES:
+  list: 2
+  text: 334
+  title: 44
+
+HIERARCHY NODES:
+  content: 13
+  document: 1
+  section: 28
+  subsection: 3
+
+SECTIONS DETECTED:
+  - RECURSIVE LANGUAGE MODELS
+  - ABSTRACT
+  - 1 INTRODUCTION
+  - GPT-5
+  - OOLONG
+  - S-NIAH
+  - RLM(GPT-5)
+  - OOLONG
+  - S-NIAH
+  - 2 SCALING LONG CONTEXT TASKS
+  - 3 RESULTS AND DISCUSSION
+  - GPT-5
+  - 4 RELATED WORKS
+  - 5 LIMITATIONS AND FUTURE WORK
+  - 6 CONCLUSION
+  - ACKNOWLEDGMENTS
+  - REFERENCES
+  - B ADDITIONAL RLM TRAJECTORIES
+  - B.1 RLM(GPT-5) ON BROWSECOMP-PLUS-QUERY 74
+  - B.2 RLM(QWEN3-CODER) ON OOLONG-PAIRS-QUERY 3
+
+TITLE BLOCKS:
+  [p1] RECURSIVE LANGUAGE MODELS
+  [p1] Alex L. Zhang MIT CSAIL altzhang@mit.edu
+  [p1] Tim Kraska MIT CSAIL kraska@mit.edu
+  [p1] Omar Khattab MIT CSAIL okhattab@mit.edu
+  [p1] ABSTRACT
+  [p1] 1 INTRODUCTION
+  [p1] GPT-5
+  [p1] OOLONG
+  [p1] S-NIAH
+  [p1] RLM(GPT-5)
+  [p1] OOLONG
+  [p1] S-NIAH
+  [p1] arXiv:2512.24601v1  [cs.AI]  31 Dec 2025
+  [p3] 2 SCALING LONG CONTEXT TASKS
+  [p3] 2.1 TASKS
+
+TOTAL CHUNKS: 425
+============================================================

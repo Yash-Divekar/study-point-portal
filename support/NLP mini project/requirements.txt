@@ -1,0 +1,8 @@
+PyMuPDF
+sentence-transformers
+hdbscan
+networkx
+gradio
+numpy
+scikit-learn
+requests
